@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import '../components/ContactForm.css';
 
 export default function Build() {
@@ -7,9 +8,19 @@ export default function Build() {
   };
 
   return (
-    <div className="form-page">
+    <motion.div 
+      className="form-page"
+      initial={{ opacity: 0, x: 20 }}
+      animate={{ opacity: 1, x: 0 }}
+    >
       <h1>Let's build something digital.</h1>
-      <form className="contact-form" onSubmit={handleSubmit}>
+      <motion.form 
+        className="contact-form" 
+        onSubmit={handleSubmit}
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.2 }}
+      >
         <div className="form-group">
           <label htmlFor="name">Full Name</label>
           <input id="name" type="text" placeholder="John Doe" required />
@@ -32,7 +43,7 @@ export default function Build() {
           <textarea id="desc" rows={5} placeholder="Tell us about your vision..."></textarea>
         </div>
         <button type="submit" className="btn-primary">Submit Request</button>
-      </form>
-    </div>
+      </motion.form>
+    </motion.div>
   );
 }

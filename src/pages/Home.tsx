@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import Hero from '../components/Hero';
 import ProductCard from '../components/ProductCard';
 
@@ -5,7 +6,14 @@ export default function Home() {
   return (
     <div className="home-page">
       <Hero />
-      <section className="products-section" style={{ padding: '4rem' }}>
+      <motion.section 
+        className="products-section" 
+        style={{ padding: '4rem' }}
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        transition={{ duration: 1 }}
+        viewport={{ once: true, margin: "-100px" }}
+      >
         <h2 style={{ textAlign: 'center', marginBottom: '3rem', fontSize: '2.5rem' }}>Ecosystem Products</h2>
         <div style={{ 
           display: 'grid', 
@@ -23,7 +31,7 @@ export default function Home() {
             description="We build your ideas into reality. High-performance software, automation, and apps developed by experts."
           />
         </div>
-      </section>
+      </motion.section>
     </div>
   );
 }
