@@ -1,12 +1,12 @@
 :root {
-  --bg-primary: #0a0a0a;
-  --bg-secondary: #121212;
+  --bg-primary: #030303; /* Deeper black */
+  --bg-secondary: #080808;
   --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-secondary: rgba(255, 255, 255, 0.6);
   --accent-primary: #007aff;
-  --accent-glow: rgba(0, 122, 255, 0.3);
-  --glass-bg: rgba(255, 255, 255, 0.03);
-  --glass-border: rgba(255, 255, 255, 0.08);
-  --glass-blur: blur(12px);
-  --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --accent-glow: rgba(0, 122, 255, 0.2);
+  --glass-bg: rgba(255, 255, 255, 0.02);
+  --glass-border: rgba(255, 255, 255, 0.05);
+  --glass-blur: blur(20px);
+  --transition-smooth: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
 }
