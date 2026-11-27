@@ -25,4 +25,5 @@ export const MouseProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   );
 };
 
+// eslint-disable-next-line react-refresh/only-export-components
 export const useMousePosition = () => useContext(MouseContext);
