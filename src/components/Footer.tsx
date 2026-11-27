@@ -42,6 +42,7 @@ export default function Footer() {
             <li><Link to="/about">About Us</Link></li>
             <li><Link to="/products">All Products</Link></li>
             <li><Link to="/services">All Services</Link></li>
+            <li><Link to="/ai-studio">Anoraya AI Studio</Link></li>
             <li><Link to="/contact">Book Consultation</Link></li>
             <li><Link to="/privacy-policy">Privacy Policy</Link></li>
             <li><Link to="/terms-and-conditions">Terms &amp; Conditions</Link></li>

@@ -8,7 +8,7 @@ const NAV_ITEMS = [
   { to: '/products', label: 'Products', isNew: false },
   { to: '/services', label: 'Services', isNew: false },
   { to: '/about', label: 'About Us', isNew: false },
-  { to: '/services?category=AI%20%26%20Automation', label: 'AI Studio', isNew: true },
+  { to: '/ai-studio', label: 'AI Studio', isNew: true },
 ];
 
 export default function Navbar() {
@@ -53,7 +53,7 @@ export default function Navbar() {
             <NavLink
               key={item.label}
               to={item.to}
-              className={({ isActive }) => `nav-link ${isActive && !item.isNew ? 'active' : ''}`}
+              className={({ isActive }) => `nav-link ${isActive ? 'active' : ''}`}
             >
               <span>{item.label}</span>
               {item.isNew && <span className="nav-new-badge">NEW</span>}

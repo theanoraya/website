@@ -4,6 +4,7 @@ import Layout from './components/Layout';
 import Home from './pages/Home';
 import Products from './pages/Products';
 import Services from './pages/Services';
+import AIStudio from './pages/AIStudio';
 import About from './pages/About';
 import Contact from './pages/Contact';
 import PrivacyPolicy from './pages/PrivacyPolicy';
@@ -20,6 +21,7 @@ function App() {
             <Route index element={<Home />} />
             <Route path="products" element={<Products />} />
             <Route path="services" element={<Services />} />
+            <Route path="ai-studio" element={<AIStudio />} />
             <Route path="work" element={<Navigate to="/products" replace />} />
             <Route path="about" element={<About />} />
             <Route path="contact" element={<Contact />} />
