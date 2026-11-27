@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { CheckCircle2, Clock, Globe, Mail, MapPin, Phone, Send } from 'lucide-react';
-import { SERVICES } from '../data/siteData';
+import { PRODUCTS, SERVICES } from '../data/siteData';
 import './Contact.css';
 
 type MarketRegion = 'India (INR ₹)' | 'International (USD $)';
@@ -22,7 +22,8 @@ const GLOBAL_BUDGETS = [
 
 export default function Contact() {
   const [searchParams] = useSearchParams();
-  const initialService = searchParams.get('service') || SERVICES[0].title;
+  const initialService =
+    searchParams.get('product') || searchParams.get('service') || PRODUCTS[0].name;
 
   const [region, setRegion] = useState<MarketRegion>('India (INR ₹)');
   const [name, setName] = useState('');
@@ -168,17 +169,26 @@ export default function Contact() {
                 </div>
 
                 <div className="form-group">
-                  <label htmlFor="contact-service">Solution / Service Interest</label>
+                  <label htmlFor="contact-service">Product / Service Interest</label>
                   <select
                     id="contact-service"
                     value={service}
                     onChange={(e) => setService(e.target.value)}
                   >
-                    {SERVICES.map((item) => (
-                      <option key={item.id} value={item.title}>
-                        {item.title}
-                      </option>
-                    ))}
+                    <optgroup label="Enterprise Software Products">
+                      {PRODUCTS.map((item) => (
+                        <option key={item.id} value={item.name}>
+                          {item.name}
+                        </option>
+                      ))}
+                    </optgroup>
+                    <optgroup label="Engineering & Growth Services">
+                      {SERVICES.map((item) => (
+                        <option key={item.id} value={item.title}>
+                          {item.title}
+                        </option>
+                      ))}
+                    </optgroup>
                     <option value="Dedicated Engineering Pod">
                       Dedicated Engineering Pod
                     </option>
@@ -233,7 +243,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <small>Engineering Hubs</small>
-                    <span>Bengaluru &amp; New Delhi, India</span>
+                    <span>New Delhi, India</span>
                   </div>
                 </li>
                 <li>

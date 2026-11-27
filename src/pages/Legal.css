@@ -1,0 +1,63 @@
+.legal-page .section-header {
+  margin-bottom: 2.5rem;
+}
+
+.legal-card {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 2.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.legal-meta {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  font-weight: 500;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.legal-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.legal-section h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.legal-section p,
+.legal-section li {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+.legal-section ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.legal-section a {
+  color: var(--brand-blue);
+  font-weight: 600;
+}
+
+.legal-section a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 640px) {
+  .legal-card {
+    padding: 1.65rem;
+  }
+}
+

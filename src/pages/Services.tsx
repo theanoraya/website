@@ -6,10 +6,11 @@ import './Services.css';
 
 const CATEGORIES: ServiceCategory[] = [
   'All',
-  'Business Suites',
-  'Customer & Commerce',
-  'Industry Platforms',
-  'AI & Custom Dev',
+  'AI & Automation',
+  'Custom Development',
+  'Marketing & Growth',
+  'Cybersecurity',
+  'Cloud & Infrastructure',
 ];
 
 export default function Services() {
@@ -37,14 +38,14 @@ export default function Services() {
         <div className="section-header center">
           <div className="pill-eyebrow">
             <span className="eyebrow-dot" aria-hidden="true" />
-            <span>SOLUTIONS &amp; PLATFORMS</span>
+            <span>ENGINEERING &amp; GROWTH SERVICES</span>
           </div>
           <h1 className="section-title" style={{ marginTop: '1.25rem' }}>
-            Our <span className="text-blue">Solutions</span>
+            Our <span className="text-blue">Services</span>
           </h1>
           <p className="section-subtitle">
-            Customizable, enterprise-ready software platforms built for Indian compliance
-            and international scale.
+            AI agents, custom software development, social media marketing automation, and
+            cloud infrastructure built for measurable ROI.
           </p>
         </div>
 

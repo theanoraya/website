@@ -1,20 +1,30 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
+  Briefcase,
   ChevronRight,
-  Layers,
+  Code2,
+  Cpu,
+  Factory,
+  Globe,
+  GraduationCap,
+  HeartPulse,
+  Landmark,
   Minus,
   Plus,
   ShieldCheck,
+  ShoppingBag,
+  TrendingUp,
+  Zap,
 } from 'lucide-react';
 import {
-  CASE_STUDIES,
   DELIVERY_PROCESS,
   FAQS,
   HERO_SECTORS,
   INDUSTRIES_BENTO,
+  PRODUCTS,
   SERVICES,
   TRUST_PARTNERS,
   WHY_CHOOSE_US,
@@ -22,21 +32,61 @@ import {
 import ServiceIcon from '../components/ServiceIcon';
 import './Home.css';
 
+const INDUSTRY_ICON_MAP = {
+  HeartPulse,
+  ShoppingBag,
+  GraduationCap,
+  Factory,
+  Briefcase,
+  Landmark,
+  Cpu,
+} as const;
+
+const WHY_CHOOSE_ICON_MAP = {
+  Globe,
+  Zap,
+  Code2,
+  TrendingUp,
+  ShieldCheck,
+} as const;
+
+const HERO_TITLE_WORDS = ['Build', 'Scalable', 'Secure', 'Software', 'Solutions', 'for'];
+
 export default function Home() {
   const [sectorIdx, setSectorIdx] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [isHeroHovered, setIsHeroHovered] = useState(false);
+  const [isTitleHovered, setIsTitleHovered] = useState(false);
+  const heroSectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    if (isTitleHovered) return;
     const timer = window.setInterval(() => {
       setSectorIdx((prev) => (prev + 1) % HERO_SECTORS.length);
     }, 2600);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [isTitleHovered]);
+
+  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    const el = heroSectionRef.current;
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    el.style.setProperty('--hero-mx', `${x}px`);
+    el.style.setProperty('--hero-my', `${y}px`);
+  };
 
   return (
     <div className="home-page">
       {/* 1. CENTERED HERO WITH ROTATING SECTOR CYCLER */}
-      <section className="hero-section">
+      <section
+        ref={heroSectionRef}
+        className={`hero-section${isHeroHovered ? ' is-hovered' : ''}`}
+        onMouseEnter={() => setIsHeroHovered(true)}
+        onMouseLeave={() => setIsHeroHovered(false)}
+        onMouseMove={handleHeroMouseMove}
+      >
         <div className="container hero-centered">
           <motion.div
             initial={{ opacity: 0, y: 18 }}
@@ -49,8 +99,23 @@ export default function Home() {
               <span>INDIA-FIRST &bull; GLOBAL SOFTWARE ENGINEERING</span>
             </div>
 
-            <h1 className="hero-title">
-              Build Scalable Secure Software Solutions for
+            <h1
+              className="hero-title"
+              onMouseEnter={() => setIsTitleHovered(true)}
+              onMouseLeave={() => setIsTitleHovered(false)}
+            >
+              {HERO_TITLE_WORDS.map((word, idx) => (
+                <span key={word}>
+                  <motion.span
+                    className="hero-title-word"
+                    whileHover={{ y: -4, scale: 1.05 }}
+                    transition={{ type: 'spring', stiffness: 420, damping: 22 }}
+                  >
+                    {word}
+                  </motion.span>
+                  {idx < HERO_TITLE_WORDS.length - 1 ? ' ' : ''}
+                </span>
+              ))}
               <span className="hero-cycler-wrap" aria-live="polite">
                 <AnimatePresence mode="wait">
                   <motion.span
@@ -59,6 +124,7 @@ export default function Home() {
                     initial={{ opacity: 0, y: 16 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, y: -16 }}
+                    whileHover={{ y: -4, scale: 1.05 }}
                     transition={{ duration: 0.35 }}
                   >
                     {HERO_SECTORS[sectorIdx]}
@@ -73,11 +139,11 @@ export default function Home() {
             </p>
 
             <div className="hero-cta-row">
-              <Link to="/contact" className="btn btn-primary">
-                <span>Book Consultation</span>
+              <Link to="/products" className="btn btn-primary">
+                <span>Explore Products</span>
               </Link>
               <Link to="/services" className="btn btn-outline">
-                <span>Our Solutions</span>
+                <span>Our Services</span>
                 <ChevronRight size={17} />
               </Link>
             </div>
@@ -144,50 +210,56 @@ export default function Home() {
           </div>
 
           <div className="bento-12-grid">
-            {INDUSTRIES_BENTO.map((item) => (
-              <div
-                key={item.num}
-                className={`sol-card bento-card ${item.span === 'wide' ? 'span-6' : 'span-4'}`}
-              >
-                <div className="bento-top">
-                  <div className="solid-icon-badge">
-                    <Layers size={20} />
+            {INDUSTRIES_BENTO.map((item) => {
+              const IndustryIcon = INDUSTRY_ICON_MAP[item.iconName];
+              return (
+                <div
+                  key={item.num}
+                  className={`sol-card bento-card ${item.span === 'wide' ? 'span-6' : 'span-4'}`}
+                >
+                  <div className="bento-top">
+                    <div className="solid-icon-badge">
+                      <IndustryIcon size={20} />
+                    </div>
+                    <span className="bento-num">{item.num}</span>
                   </div>
-                  <span className="bento-num">{item.num}</span>
+                  <h3>{item.name}</h3>
+                  <p>{item.desc}</p>
                 </div>
-                <h3>{item.name}</h3>
-                <p>{item.desc}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
 
-      {/* 5. FEATURED WORK (2-COL LARGE CARDS) */}
+      {/* 5. FEATURED ENTERPRISE SOFTWARE PRODUCTS (2-COL LARGE CARDS) */}
       <section className="section">
         <div className="container">
           <div className="section-header center">
             <h2 className="section-title">
-              Work That Delivers <span className="text-blue">Real Impact</span>
+              Our Enterprise <span className="text-blue">Software Solutions</span>
             </h2>
             <p className="section-subtitle">
-              Measurable outcomes across healthcare, D2C commerce, EdTech, and global B2B
-              operations.
+              Scalable, cloud-ready enterprise platforms tailored to your organization,
+              hosted securely with zero per-seat vendor lock-in.
             </p>
           </div>
 
           <div className="featured-work-grid">
-            {CASE_STUDIES.slice(0, 2).map((study, idx) => (
-              <article key={study.id} className="sol-card featured-work-card">
-                <div className={`work-cover cover-${idx + 1}`}>
-                  <span className="work-cover-pill">{study.industry}</span>
-                  <div className="work-cover-metric">{study.impactMetric}</div>
+            {PRODUCTS.slice(0, 4).map((product, idx) => (
+              <article key={product.id} className="sol-card featured-work-card">
+                <div className={`work-cover cover-${(idx % 2) + 1}`}>
+                  <span className="work-cover-pill">{product.category}</span>
+                  <div className="work-cover-metric">{product.replaces}</div>
                 </div>
                 <div className="featured-work-body">
-                  <h3>{study.title}</h3>
-                  <p>{study.summary}</p>
-                  <Link to="/work" className="blue-arrow-link">
-                    <span>View Case Study</span>
+                  <h3>{product.name}</h3>
+                  <p>{product.description}</p>
+                  <Link
+                    to={`/products?category=${encodeURIComponent(product.category)}`}
+                    className="blue-arrow-link"
+                  >
+                    <span>Explore {product.name}</span>
                     <ArrowRight size={16} />
                   </Link>
                 </div>
@@ -237,21 +309,24 @@ export default function Home() {
           </div>
 
           <div className="bento-12-grid">
-            {WHY_CHOOSE_US.map((item) => (
-              <div
-                key={item.num}
-                className={`sol-card bento-card ${item.span === 'wide' ? 'span-6' : 'span-4'}`}
-              >
-                <div className="bento-top">
-                  <div className="solid-icon-badge">
-                    <ShieldCheck size={20} />
+            {WHY_CHOOSE_US.map((item) => {
+              const WhyIcon = WHY_CHOOSE_ICON_MAP[item.iconName];
+              return (
+                <div
+                  key={item.num}
+                  className={`sol-card bento-card ${item.span === 'wide' ? 'span-6' : 'span-4'}`}
+                >
+                  <div className="bento-top">
+                    <div className="solid-icon-badge">
+                      <WhyIcon size={20} />
+                    </div>
+                    <span className="bento-num">{item.num}</span>
                   </div>
-                  <span className="bento-num">{item.num}</span>
+                  <h3>{item.title}</h3>
+                  <p>{item.description}</p>
                 </div>
-                <h3>{item.title}</h3>
-                <p>{item.description}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -265,8 +340,7 @@ export default function Home() {
               <span className="text-blue">Intelligent Operations?</span>
             </h2>
             <p className="section-subtitle prefooter-sub">
-              Free 30-minute discovery session. No commitment. Clear timeline and ROI
-              projection in INR (₹) or USD ($).
+              Free 30-minute discovery session. No commitment. Clear timeline.
             </p>
             <div className="hero-cta-row">
               <Link to="/contact" className="btn btn-primary">

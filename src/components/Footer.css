@@ -73,8 +73,40 @@
   width: fit-content;
 }
 
+.footer-social-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1.25rem;
+}
+
+.footer-social-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-card-subtle);
+  color: var(--text-secondary);
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.footer-social-btn:hover {
+  color: var(--brand-blue);
+  border-color: var(--brand-blue);
+  background: var(--brand-soft);
+  transform: translateY(-2px);
+}
+
 /* Signature giant centered watermark */
 .footer-watermark {
+  display: flex;
+  justify-content: center;
+  align-items: center;
   text-align: center;
   font-weight: 800;
   font-size: clamp(4.2rem, 17vw, 13.5rem);
@@ -83,6 +115,37 @@
   color: var(--watermark-color);
   user-select: none;
   padding: 0.5rem 0 1.25rem;
+  cursor: default;
+}
+
+.footer-watermark-letter {
+  display: inline-block;
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.45s ease,
+    text-shadow 0.45s ease;
+  transition-delay: calc(var(--letter-index, 0) * 35ms);
+}
+
+.footer-watermark:hover .footer-watermark-letter {
+  color: rgba(1, 88, 255, 0.24);
+  transform: translateY(-8px) scale(1.02);
+  text-shadow: 0 14px 32px rgba(0, 153, 255, 0.22);
+}
+
+[data-theme='dark'] .footer-watermark:hover .footer-watermark-letter {
+  color: rgba(56, 189, 248, 0.26);
+  text-shadow: 0 14px 36px rgba(56, 189, 248, 0.25);
+}
+
+.footer-watermark .footer-watermark-letter:hover {
+  color: rgba(1, 88, 255, 0.42);
+  transform: translateY(-16px) scale(1.07);
+  transition-delay: 0ms;
+}
+
+[data-theme='dark'] .footer-watermark .footer-watermark-letter:hover {
+  color: rgba(56, 189, 248, 0.46);
 }
 
 .footer-bottom {
@@ -103,7 +166,17 @@
 .footer-legal {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: 0.65rem;
+}
+
+.footer-legal a {
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.footer-legal a:hover {
+  color: var(--brand-blue);
 }
 
 @media (max-width: 900px) {

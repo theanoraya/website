@@ -2,10 +2,12 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import Layout from './components/Layout';
 import Home from './pages/Home';
+import Products from './pages/Products';
 import Services from './pages/Services';
-import Work from './pages/Work';
 import About from './pages/About';
 import Contact from './pages/Contact';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsConditions from './pages/TermsConditions';
 import './styles/variables.css';
 import './styles/global.css';
 
@@ -16,11 +18,15 @@ function App() {
         <Routes>
           <Route path="/" element={<Layout />}>
             <Route index element={<Home />} />
+            <Route path="products" element={<Products />} />
             <Route path="services" element={<Services />} />
-            <Route path="work" element={<Work />} />
+            <Route path="work" element={<Navigate to="/products" replace />} />
             <Route path="about" element={<About />} />
             <Route path="contact" element={<Contact />} />
-            <Route path="products" element={<Navigate to="/services" replace />} />
+            <Route path="privacy-policy" element={<PrivacyPolicy />} />
+            <Route path="terms-and-conditions" element={<TermsConditions />} />
+            <Route path="privacy" element={<Navigate to="/privacy-policy" replace />} />
+            <Route path="terms" element={<Navigate to="/terms-and-conditions" replace />} />
             <Route path="build" element={<Navigate to="/contact" replace />} />
             <Route path="collaborate" element={<Navigate to="/contact" replace />} />
             <Route path="*" element={<Navigate to="/" replace />} />

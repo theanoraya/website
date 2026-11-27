@@ -3,10 +3,39 @@
   top: 0;
   z-index: 100;
   width: 100%;
+  max-width: 100%;
+  margin: 0 auto;
   background: var(--bg-nav);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border-card);
+  border: 1px solid transparent;
+  border-bottom-color: var(--border-card);
+  border-radius: 0;
+  box-shadow: 0 0 0 0 rgba(0, 0, 0, 0);
+  transition:
+    top 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    max-width 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-radius 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.3s ease,
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navbar-wrapper.scrolled {
+  top: 14px;
+  width: calc(100% - 2.5rem);
+  max-width: 1040px;
+  border-color: var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: 0 10px 30px -8px rgba(15, 23, 42, 0.14);
+}
+
+[data-theme='dark'] .navbar-wrapper.scrolled {
+  box-shadow: 0 12px 34px -8px rgba(0, 0, 0, 0.55);
+}
+
+.navbar-wrapper.scrolled.mobile-open {
+  border-radius: 1.5rem;
 }
 
 .navbar {
@@ -15,6 +44,11 @@
   align-items: center;
   justify-content: space-between;
   gap: 1.5rem;
+  transition: height 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.navbar-wrapper.scrolled .navbar {
+  height: 62px;
 }
 
 .brand-logo {

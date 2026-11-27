@@ -1,9 +1,54 @@
 /* HERO */
 .hero-section {
+  position: relative;
+  overflow: hidden;
   padding: 5.5rem 0 4rem;
+  --hero-mx: 50%;
+  --hero-my: 50%;
+}
+
+.hero-section::before,
+.hero-section::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: 0;
+}
+
+.hero-section::before {
+  background: radial-gradient(
+    560px circle at var(--hero-mx) var(--hero-my),
+    var(--brand-soft),
+    transparent 70%
+  );
+}
+
+.hero-section::after {
+  background-image: radial-gradient(var(--particle-color) 1.25px, transparent 1.25px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(
+    320px circle at var(--hero-mx) var(--hero-my),
+    rgba(0, 0, 0, 0.9),
+    transparent 75%
+  );
+  mask-image: radial-gradient(
+    320px circle at var(--hero-mx) var(--hero-my),
+    rgba(0, 0, 0, 0.9),
+    transparent 75%
+  );
+}
+
+.hero-section.is-hovered::before,
+.hero-section.is-hovered::after {
+  opacity: 1;
 }
 
 .hero-centered {
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: center;
   text-align: center;
@@ -23,6 +68,17 @@
   line-height: 1.1;
   letter-spacing: -0.03em;
   color: var(--text-primary);
+  cursor: default;
+}
+
+.hero-title-word {
+  display: inline-block;
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.hero-title-word:hover {
+  color: var(--brand-blue);
+  text-shadow: 0 8px 24px rgba(1, 88, 255, 0.22);
 }
 
 .hero-cycler-wrap {
@@ -34,6 +90,21 @@
 .hero-cycler-word {
   display: inline-block;
   color: var(--brand-sky);
+  transition: color 0.25s ease, text-shadow 0.25s ease;
+}
+
+.hero-cycler-word:hover {
+  color: var(--brand-blue);
+  text-shadow: 0 10px 28px rgba(0, 153, 255, 0.32);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-section::before,
+  .hero-section::after,
+  .hero-title-word,
+  .hero-cycler-word {
+    transition: none;
+  }
 }
 
 .hero-subtitle {
@@ -308,6 +379,38 @@
   border-radius: 50%;
   background: radial-gradient(circle, rgba(0, 153, 255, 0.16), transparent 70%);
   pointer-events: none;
+  transform-origin: center;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background 0.35s ease;
+}
+
+.workflow-swirl::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(0, 153, 255, 0.35);
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.workflow-card:hover .workflow-swirl {
+  transform: scale(1.45) translate(-6px, 6px);
+  background: radial-gradient(circle, rgba(0, 153, 255, 0.3), rgba(1, 88, 255, 0.1) 48%, transparent 72%);
+}
+
+.workflow-card:hover .workflow-swirl::after {
+  animation: workflow-circle-ripple 1.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes workflow-circle-ripple {
+  0% {
+    transform: scale(0.65);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
 }
 
 .workflow-num {

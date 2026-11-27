@@ -1,24 +1,37 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Menu, X, Sun, Moon } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import './Navbar.css';
 
 const NAV_ITEMS = [
-  { to: '/services', label: 'Solutions', isNew: false },
-  { to: '/work', label: 'Case Studies', isNew: false },
+  { to: '/products', label: 'Products', isNew: false },
+  { to: '/services', label: 'Services', isNew: false },
   { to: '/about', label: 'About Us', isNew: false },
-  { to: '/services?category=AI%20%26%20Custom%20Dev', label: 'AI Studio', isNew: true },
+  { to: '/services?category=AI%20%26%20Automation', label: 'AI Studio', isNew: true },
 ];
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const closeMobile = () => setMobileOpen(false);
 
   return (
-    <header className="navbar-wrapper">
+    <header
+      className={`navbar-wrapper${isScrolled ? ' scrolled' : ''}${mobileOpen ? ' mobile-open' : ''}`}
+    >
       <nav className="navbar container" aria-label="Main navigation">
         <Link to="/" className="brand-logo" onClick={closeMobile}>
           <span className="brand-grid-mark" aria-hidden="true">
