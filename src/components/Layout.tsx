@@ -4,6 +4,7 @@ import Navbar from './Navbar';
 import Background from './Background';
 import CursorGlow from './CursorGlow';
 import Footer from './Footer';
+import Seo from './Seo';
 
 export default function Layout() {
   const { pathname } = useLocation();
@@ -14,6 +15,7 @@ export default function Layout() {
 
   return (
     <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+      <Seo />
       <Background />
       <CursorGlow />
       <Navbar />

@@ -21,6 +21,7 @@ import {
 } from 'lucide-react';
 import './Home.css';
 import './AIStudio.css';
+import { AI_BRAND_LOGOS } from '../components/AIBrandLogos';
 
 interface StudioBlueprint {
   id: string;
@@ -171,19 +172,6 @@ const COMPACT_CAPABILITIES = [
     title: 'Legacy System Automation',
     desc: 'Bridge AI reasoning with Tally, Zoho, SAP, Salesforce, and custom REST/GraphQL backends.',
   },
-];
-
-const AI_STACK_MARQUEE = [
-  'OpenAI GPT-4o',
-  'Anthropic Claude',
-  'Google Gemini',
-  'Llama 3 & Mistral',
-  'LangGraph & CrewAI',
-  'Qdrant & pgvector',
-  'vLLM & Ollama',
-  'AWS Bedrock',
-  'Azure OpenAI',
-  'Weights & Biases',
 ];
 
 const DEPLOYMENT_MODELS = [
@@ -449,9 +437,10 @@ export default function AIStudio() {
         <div className="marquee-fade-left" />
         <div className="marquee-fade-right" />
         <div className="marquee-track">
-          {[...AI_STACK_MARQUEE, ...AI_STACK_MARQUEE].map((item, idx) => (
-            <div key={`${item}-${idx}`} className="marquee-chip">
-              {item}
+          {[...AI_BRAND_LOGOS, ...AI_BRAND_LOGOS].map((item, idx) => (
+            <div key={`${item.id}-${idx}`} className="marquee-chip ai-logo-chip">
+              <span className="ai-brand-icon-wrap">{item.renderLogo(`${item.id}-${idx}`)}</span>
+              <span>{item.name}</span>
             </div>
           ))}
         </div>

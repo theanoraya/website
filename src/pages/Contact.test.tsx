@@ -110,3 +110,41 @@ describe('Contact Web3Forms submission', () => {
   });
 });
 
+describe('Contact GET parameter pre-selection', () => {
+  it.each([
+    [
+      '/contact?intent=strategy-call&division=security-cloud',
+      'Zero-Trust Cloud & SOC Hardening',
+    ],
+    [
+      '/contact?intent=security-audit&division=security-cloud',
+      'VAPT, Penetration Testing & Security Audits',
+    ],
+    [
+      '/contact?intent=strategy-call&division=security-cloud&package=full-vapt',
+      'VAPT, Penetration Testing & Security Audits',
+    ],
+    [
+      '/contact?intent=strategy-call&division=software-saas',
+      'Custom Software & SaaS Development',
+    ],
+    [
+      '/contact?intent=strategy-call&division=engineering-ai',
+      'AI Agents, RAG & LLM Engineering',
+    ],
+    [
+      '/contact?intent=strategy-call&division=growth',
+      'Performance Marketing, SEO & Lead Gen',
+    ],
+    ['/contact?product=Anoraya%20CRM', 'Anoraya CRM'],
+  ])('pre-selects %s -> %s', (initialUrl, expectedValue) => {
+    render(
+      <MemoryRouter initialEntries={[initialUrl]}>
+        <Contact />
+      </MemoryRouter>
+    );
+
+    expect(screen.getByLabelText(/Product \/ Service Interest/i)).toHaveValue(expectedValue);
+  });
+});
+

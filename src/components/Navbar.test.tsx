@@ -4,7 +4,7 @@ import { expect, test } from 'vitest';
 import { ThemeProvider } from '../context/ThemeContext';
 import Navbar from './Navbar';
 
-test('renders navbar links and toggles light/dark theme', () => {
+test('renders division dropdown, top-level links, and toggles light/dark theme', () => {
   render(
     <ThemeProvider>
       <BrowserRouter>
@@ -13,11 +13,38 @@ test('renders navbar links and toggles light/dark theme', () => {
     </ThemeProvider>
   );
 
-  expect(screen.getByText(/Products/i)).toBeInTheDocument();
-  expect(screen.getByText(/Services/i)).toBeInTheDocument();
-  expect(screen.getByText(/About Us/i)).toBeInTheDocument();
-  expect(screen.getByRole('link', { name: /AI Studio/i })).toHaveAttribute('href', '/ai-studio');
-  expect(screen.getByText(/Contact Us/i)).toBeInTheDocument();
+  const divisionsBtn = screen.getByRole('button', { name: /Divisions/i });
+  expect(divisionsBtn).toBeInTheDocument();
+  expect(screen.getByRole('link', { name: /Products/i })).toHaveAttribute('href', '/products');
+  expect(screen.getByRole('link', { name: /Services/i })).toHaveAttribute('href', '/services');
+  expect(screen.getByRole('link', { name: /Case Studies/i })).toHaveAttribute('href', '/case-studies');
+  expect(screen.getByRole('link', { name: /How We Work/i })).toHaveAttribute('href', '/delivery-model');
+  expect(screen.getByRole('link', { name: /Book a Strategy Call/i })).toHaveAttribute(
+    'href',
+    '/contact?intent=strategy-call'
+  );
+
+  fireEvent.click(divisionsBtn);
+  expect(screen.getByRole('menuitem', { name: /Anoraya AI Studio/i })).toHaveAttribute(
+    'href',
+    '/ai-studio'
+  );
+  expect(screen.getByRole('menuitem', { name: /Anoraya Security & Cloud/i })).toHaveAttribute(
+    'href',
+    '/security-cloud'
+  );
+  expect(screen.getByRole('menuitem', { name: /Anoraya Software & SaaS/i })).toHaveAttribute(
+    'href',
+    '/software-saas'
+  );
+  expect(screen.getByRole('menuitem', { name: /Anoraya Cloud & DevSecOps/i })).toHaveAttribute(
+    'href',
+    '/cloud-devops'
+  );
+  expect(screen.getByRole('menuitem', { name: /Anoraya Growth & Revenue/i })).toHaveAttribute(
+    'href',
+    '/growth'
+  );
 
   const toggleBtn = screen.getByRole('button', { name: /switch to/i });
   const initialTheme = document.documentElement.getAttribute('data-theme');

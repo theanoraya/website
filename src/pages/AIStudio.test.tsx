@@ -22,6 +22,9 @@ test('renders AI Studio hero, capabilities, and switches interactive blueprints'
     screen.getByRole('img', { name: /Anoraya AI orchestration vector diagram/i })
   ).toBeInTheDocument();
 
+  expect(screen.getAllByText(/Anthropic Claude/i).length).toBeGreaterThan(0);
+  expect(screen.getAllByText(/OpenAI GPT-4o/i).length).toBeGreaterThan(0);
+
   const ragTab = screen.getByRole('tab', { name: /Enterprise RAG & Search/i });
   fireEvent.click(ragTab);
 

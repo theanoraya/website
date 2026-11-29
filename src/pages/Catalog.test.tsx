@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { expect, test } from 'vitest';
+import { ThemeProvider } from '../context/ThemeContext';
 import Footer from '../components/Footer';
 import PrivacyPolicy from './PrivacyPolicy';
 import Products from './Products';
@@ -42,11 +43,13 @@ test('renders services and filters by category including cybersecurity', () => {
 
 test('renders footer social media links and legal pages', () => {
   render(
-    <MemoryRouter>
-      <Footer />
-      <PrivacyPolicy />
-      <TermsConditions />
-    </MemoryRouter>
+    <ThemeProvider>
+      <MemoryRouter>
+        <Footer />
+        <PrivacyPolicy />
+        <TermsConditions />
+      </MemoryRouter>
+    </ThemeProvider>
   );
 
   expect(screen.getByRole('link', { name: /Anoraya on LinkedIn/i })).toBeInTheDocument();

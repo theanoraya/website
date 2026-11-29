@@ -177,21 +177,101 @@ const COUNTRY_CODES: CountryCodeOption[] = [
   { iso: 'ZW', name: 'Zimbabwe', code: '+263', flag: '🇿🇼' },
 ];
 
+const DIVISION_DEFAULT_SERVICE: Record<string, string> = {
+  'security-cloud': 'Zero-Trust Cloud & SOC Hardening',
+  'ai-studio': 'AI Agents, RAG & LLM Engineering',
+  'engineering-ai': 'AI Agents, RAG & LLM Engineering',
+  'software-saas': 'Custom Software & SaaS Development',
+  'cloud-devops': 'Cloud, DevOps & Self-Hosted Infrastructure',
+  growth: 'Performance Marketing, SEO & Lead Gen',
+};
+
+const INTENT_DEFAULT_SERVICE: Record<string, string> = {
+  'security-audit': 'VAPT, Penetration Testing & Security Audits',
+  vapt: 'VAPT, Penetration Testing & Security Audits',
+  'vapt-audit': 'VAPT, Penetration Testing & Security Audits',
+  vault: 'Zero-Trust Cloud & SOC Hardening',
+  'zero-trust': 'Zero-Trust Cloud & SOC Hardening',
+  'ai-audit': 'AI Agents, RAG & LLM Engineering',
+  'ai-agent': 'AI Agents, RAG & LLM Engineering',
+  rag: 'AI Agents, RAG & LLM Engineering',
+  'dedicated-pod': 'Dedicated Engineering Pod',
+  pod: 'Dedicated Engineering Pod',
+};
+
+const PACKAGE_DEFAULT_SERVICE: Record<string, string> = {
+  'posture-audit': 'Zero-Trust Cloud & SOC Hardening',
+  'full-vapt': 'VAPT, Penetration Testing & Security Audits',
+  'vault-infra-build': 'Zero-Trust Cloud & SOC Hardening',
+};
+
+function resolveServiceFromParams(searchParams: URLSearchParams): string {
+  const explicit = searchParams.get('product') || searchParams.get('service');
+  if (explicit) {
+    const normalized = explicit.trim().toLowerCase();
+    const matchedProduct = PRODUCTS.find(
+      (p) => p.name.toLowerCase() === normalized || p.id.toLowerCase() === normalized,
+    );
+    if (matchedProduct) return matchedProduct.name;
+
+    const matchedService = SERVICES.find(
+      (s) =>
+        s.title.toLowerCase() === normalized ||
+        s.shortTitle.toLowerCase() === normalized ||
+        s.id.toLowerCase() === normalized,
+    );
+    if (matchedService) return matchedService.title;
+
+    if (normalized === 'dedicated engineering pod') return 'Dedicated Engineering Pod';
+    return explicit;
+  }
+
+  const pkg = searchParams.get('package')?.trim().toLowerCase();
+  if (pkg && PACKAGE_DEFAULT_SERVICE[pkg]) {
+    return PACKAGE_DEFAULT_SERVICE[pkg];
+  }
+
+  const intent = searchParams.get('intent')?.trim().toLowerCase();
+  if (intent && INTENT_DEFAULT_SERVICE[intent]) {
+    return INTENT_DEFAULT_SERVICE[intent];
+  }
+
+  const division = searchParams.get('division')?.trim().toLowerCase();
+  if (division && DIVISION_DEFAULT_SERVICE[division]) {
+    return DIVISION_DEFAULT_SERVICE[division];
+  }
+
+  const model = searchParams.get('model')?.trim().toLowerCase();
+  if (model === 'pod' || model === 'retainer') {
+    return 'Dedicated Engineering Pod';
+  }
+
+  return PRODUCTS[0].name;
+}
+
 export default function Contact() {
   const [searchParams] = useSearchParams();
-  const initialService =
-    searchParams.get('product') || searchParams.get('service') || PRODUCTS[0].name;
+  const initialService = resolveServiceFromParams(searchParams);
+  const regionParam = searchParams.get('region')?.trim().toLowerCase();
+  const initialRegion: MarketRegion =
+    regionParam === 'global' || regionParam === 'international'
+      ? 'International (USD $)'
+      : 'India (INR ₹)';
 
-  const [region, setRegion] = useState<MarketRegion>('India (INR ₹)');
+  const [region, setRegion] = useState<MarketRegion>(initialRegion);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
-  const [countryKey, setCountryKey] = useState('IN|+91');
+  const [countryKey, setCountryKey] = useState(
+    initialRegion === 'International (USD $)' ? 'US|+1' : 'IN|+91',
+  );
   const [countryDropdownOpen, setCountryDropdownOpen] = useState(false);
   const [countrySearch, setCountrySearch] = useState('');
   const [phone, setPhone] = useState('');
   const [company, setCompany] = useState('');
   const [service, setService] = useState(initialService);
-  const [budget, setBudget] = useState(INDIA_BUDGETS[1]);
+  const [budget, setBudget] = useState(
+    initialRegion === 'International (USD $)' ? GLOBAL_BUDGETS[1] : INDIA_BUDGETS[1],
+  );
   const [brief, setBrief] = useState('');
   const [botcheck, setBotcheck] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -200,6 +280,10 @@ export default function Contact() {
 
   const countryPickerRef = useRef<HTMLDivElement>(null);
   const countrySearchInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setService(resolveServiceFromParams(searchParams));
+  }, [searchParams]);
 
   const selectedCountry =
     COUNTRY_CODES.find((c) => `${c.iso}|${c.code}` === countryKey) || COUNTRY_CODES[0];

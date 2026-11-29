@@ -778,3 +778,56 @@
     padding: 1.5rem;
   }
 }
+
+/* AI BRAND LOGO MARQUEE (MONOCHROME BY DEFAULT, COLORFUL ON HOVER) */
+.marquee-section:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.ai-logo-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--text-primary);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+  cursor: default;
+}
+
+.ai-logo-chip:hover {
+  transform: translateY(-2px);
+  border-color: var(--border-hover);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.ai-brand-icon-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.ai-brand-svg {
+  width: 22px;
+  height: 22px;
+  display: block;
+}
+
+.ai-logo-mono {
+  opacity: 0.88;
+  transition: opacity 0.25s ease;
+}
+
+.ai-logo-color {
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.ai-logo-chip:hover .ai-logo-mono {
+  opacity: 0;
+}
+
+.ai-logo-chip:hover .ai-logo-color {
+  opacity: 1;
+}

@@ -1,11 +1,5 @@
 import { Link } from 'react-router-dom';
-import {
-  Globe,
-  Mail,
-  MapPin,
-  Phone,
-  ShieldCheck,
-} from 'lucide-react';
+import { Globe, Mail, MapPin, Phone, ShieldCheck } from 'lucide-react';
 import { useTheme } from '../context/ThemeContext';
 import './Footer.css';
 
@@ -15,48 +9,44 @@ export default function Footer() {
     <footer className="footer">
       <div className="container footer-top-grid">
         <div className="footer-col">
-          <h4>Products</h4>
+          <h4>Practice Divisions</h4>
           <ul>
-            <li><Link to="/products?category=Business%20%26%20Ops">Anoraya ERP &amp; Billing</Link></li>
-            <li><Link to="/products?category=Customer%20%26%20Growth">Anoraya CRM &amp; Pipelines</Link></li>
-            <li><Link to="/products?category=Customer%20%26%20Growth">Anoraya Social Studio</Link></li>
-            <li><Link to="/products?category=AI%20%26%20Automation">Anoraya AI Workspace</Link></li>
-            <li><Link to="/products?category=Cybersecurity">Anoraya SIEM &amp; Vault</Link></li>
-            <li><Link to="/products?category=Customer%20%26%20Growth">Anoraya D2C Commerce</Link></li>
+            <li><Link to="/ai-studio">Anoraya AI Studio</Link></li>
+            <li><Link to="/security-cloud">Anoraya Security &amp; Cloud</Link></li>
+            <li><Link to="/software-saas">Anoraya Software &amp; SaaS</Link></li>
+            <li><Link to="/cloud-devops">Anoraya Cloud &amp; DevSecOps</Link></li>
+            <li><Link to="/growth">Anoraya Growth &amp; Revenue</Link></li>
           </ul>
         </div>
 
         <div className="footer-col">
-          <h4>Services</h4>
+          <h4>Delivery &amp; Governance</h4>
           <ul>
-            <li><Link to="/services?category=AI%20%26%20Automation">AI Agents &amp; RAG</Link></li>
-            <li><Link to="/services?category=Custom%20Development">Custom Software &amp; SaaS</Link></li>
-            <li><Link to="/services?category=Marketing%20%26%20Growth">Social Media Marketing</Link></li>
-            <li><Link to="/services?category=Cybersecurity">Cybersecurity &amp; VAPT</Link></li>
-            <li><Link to="/services?category=Cloud%20%26%20Infrastructure">Cloud &amp; Infrastructure</Link></li>
+            <li><Link to="/delivery-model">How We Work (Delivery Model)</Link></li>
+            <li><Link to="/case-studies">Enterprise Case Studies</Link></li>
+            <li><Link to="/security-cloud#vapt-preview">Sample VAPT Audit Report</Link></li>
+            <li><Link to="/contact?intent=strategy-call">Book a Strategy Call</Link></li>
           </ul>
         </div>
 
         <div className="footer-col">
-          <h4>Company</h4>
+          <h4>Group &amp; Legal</h4>
           <ul>
             <li><Link to="/">Home</Link></li>
-            <li><Link to="/about">About Us</Link></li>
             <li><Link to="/products">All Products</Link></li>
             <li><Link to="/services">All Services</Link></li>
-            <li><Link to="/ai-studio">Anoraya AI Studio</Link></li>
-            <li><Link to="/contact">Book Consultation</Link></li>
+            <li><Link to="/about">About Anoraya</Link></li>
             <li><Link to="/privacy-policy">Privacy Policy</Link></li>
             <li><Link to="/terms-and-conditions">Terms &amp; Conditions</Link></li>
           </ul>
         </div>
 
         <div className="footer-col">
-          <h4>Connect</h4>
+          <h4>Global Desk</h4>
           <ul className="footer-contact-list">
             <li>
               <Mail size={15} />
-              <a href="mailto:hello@anoraya.com">hello@anoraya.com</a>
+              <a href="mailto:hello@theanoraya.com">hello@theanoraya.com</a>
             </li>
             <li>
               <Phone size={15} />
@@ -64,21 +54,20 @@ export default function Footer() {
             </li>
             <li>
               <MapPin size={15} />
-              <span>New Delhi, India</span>
+              <span>New Delhi, India (US / UK / EU / MENA Overlap)</span>
             </li>
           </ul>
 
           <div className="footer-badges">
             <span className="footer-cert-badge">
-              <ShieldCheck size={14} /> GST &amp; Enterprise Ready
+              <ShieldCheck size={14} /> Mutual NDA &amp; Day-1 IP
             </span>
             <span className="footer-cert-badge">
-              <Globe size={14} /> India &amp; Global Delivery
+              <Globe size={14} /> EST / GMT / CET / GST Overlap
             </span>
           </div>
 
-          {/* Social Links */}
-          {/* <div className="footer-social-row" aria-label="Social media links">
+          <div className="footer-social-row" aria-label="Social media links">
             <a
               href="https://www.linkedin.com/company/anoraya"
               target="_blank"
@@ -94,18 +83,6 @@ export default function Footer() {
               </svg>
             </a>
             <a
-              href="https://x.com/anorayatech"
-              target="_blank"
-              rel="noreferrer"
-              className="footer-social-btn"
-              aria-label="Anoraya on X (Twitter)"
-              title="X (Twitter)"
-            >
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-              </svg>
-            </a>
-            <a
               href="https://github.com/anoraya"
               target="_blank"
               rel="noreferrer"
@@ -118,34 +95,7 @@ export default function Footer() {
                 <path d="M9 18c-4.51 2-5-2-7-2" />
               </svg>
             </a>
-            <a
-              href="https://www.instagram.com/anorayatech"
-              target="_blank"
-              rel="noreferrer"
-              className="footer-social-btn"
-              aria-label="Anoraya on Instagram"
-              title="Instagram"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-              </svg>
-            </a>
-            <a
-              href="https://www.youtube.com/@anorayatech"
-              target="_blank"
-              rel="noreferrer"
-              className="footer-social-btn"
-              aria-label="Anoraya on YouTube"
-              title="YouTube"
-            >
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17" />
-                <path d="m10 15 5-3-5-3z" />
-              </svg>
-            </a>
-          </div> */}
+          </div>
         </div>
       </div>
 
@@ -175,8 +125,6 @@ export default function Footer() {
             <Link to="/privacy-policy">Privacy Policy</Link>
             <span>&bull;</span>
             <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
-            <span>&bull;</span>
-            {/* <span>INR (₹) &amp; USD ($) Billing</span> */}
           </div>
         </div>
       </div>
