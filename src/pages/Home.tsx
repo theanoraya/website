@@ -26,7 +26,7 @@ import {
   INDUSTRIES_BENTO,
   PRODUCTS,
   SERVICES,
-  TRUST_PARTNERS,
+  // TRUST_PARTNERS,
   WHY_CHOOSE_US,
 } from '../data/siteData';
 import ServiceIcon from '../components/ServiceIcon';
