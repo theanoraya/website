@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import * as Flags from 'country-flag-icons/react/3x2';
 import {
   AlertCircle,
   CheckCircle2,
@@ -35,10 +36,15 @@ const GLOBAL_BUDGETS = [
 ];
 
 interface CountryCodeOption {
-  iso: string;
+  iso: keyof typeof Flags;
   name: string;
   code: string;
   flag: string;
+}
+
+function CountryFlag({ iso, className }: { iso: keyof typeof Flags; className?: string }) {
+  const FlagIcon = Flags[iso];
+  return FlagIcon ? <FlagIcon className={className} aria-hidden="true" /> : null;
 }
 
 const COUNTRY_CODES: CountryCodeOption[] = [
@@ -436,8 +442,9 @@ export default function Contact() {
                         aria-label={`Country code: ${selectedCountry.name} (${selectedCountry.code})`}
                         onClick={() => setCountryDropdownOpen((prev) => !prev)}
                       >
-                        <span>
-                          {selectedCountry.flag} {selectedCountry.code}
+                        <span className="country-trigger-label">
+                          <CountryFlag iso={selectedCountry.iso} className="country-flag-svg" />
+                          <span>{selectedCountry.code}</span>
                         </span>
                         <ChevronDown
                           size={14}
@@ -481,7 +488,7 @@ export default function Contact() {
                                       }}
                                     >
                                       <span className="country-option-main">
-                                        <span className="country-option-flag">{c.flag}</span>
+                                        <CountryFlag iso={c.iso} className="country-flag-svg" />
                                         <span className="country-option-name">{c.name}</span>
                                       </span>
                                       <span className="country-option-code">{c.code}</span>

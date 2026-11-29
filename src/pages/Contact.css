@@ -260,10 +260,19 @@
   min-width: 0;
 }
 
-.country-option-flag {
-  font-size: 1.05rem;
-  line-height: 1;
+.country-trigger-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.country-flag-svg {
+  width: 20px;
+  height: 14px;
+  border-radius: 2px;
+  display: block;
   flex-shrink: 0;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.12);
 }
 
 .country-option-name {
