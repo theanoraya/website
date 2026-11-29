@@ -1,0 +1,118 @@
+.vector-hero-stage {
+  position: relative;
+  width: 100%;
+  max-width: 540px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vector-hero-glow {
+  position: absolute;
+  inset: 10% 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(1, 88, 255, 0.22), rgba(0, 153, 255, 0.08) 55%, transparent 75%);
+  filter: blur(24px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.vector-hero-svg {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: auto;
+  color: var(--text-muted);
+}
+
+.vec-surface-card {
+  fill: var(--bg-card);
+}
+
+.vec-inner-tile {
+  fill: var(--bg-card-subtle);
+  stroke: var(--border-subtle);
+  stroke-width: 1;
+}
+
+.vec-float-pill {
+  fill: var(--bg-card);
+  filter: drop-shadow(0 10px 24px rgba(1, 88, 255, 0.14));
+}
+
+.vec-line-strong {
+  fill: var(--text-primary);
+  opacity: 0.78;
+}
+
+.vec-line-soft {
+  fill: var(--text-muted);
+  opacity: 0.45;
+}
+
+/* Product & Service Card Vector Art */
+.vec-art-wrapper {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.vec-art-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.vec-cover-panel {
+  fill: rgba(255, 255, 255, 0.14);
+  stroke: rgba(255, 255, 255, 0.28);
+  stroke-width: 1.25;
+}
+
+.vec-variant-cover {
+  position: absolute;
+  right: -12px;
+  bottom: -8px;
+  width: 68%;
+  max-width: 310px;
+  height: 165px;
+  pointer-events: none;
+  opacity: 0.95;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.featured-work-card:hover .vec-variant-cover {
+  transform: translateY(-6px) scale(1.03);
+}
+
+.vec-variant-card {
+  height: 130px;
+  color: var(--brand-blue);
+}
+
+.vec-variant-spotlight {
+  height: 220px;
+  color: var(--brand-blue);
+}
+
+.vec-variant-service {
+  height: 112px;
+  color: var(--brand-blue);
+}
+
+@media (max-width: 680px) {
+  .vec-variant-cover {
+    width: 78%;
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vec-variant-cover {
+    transition: none;
+  }
+}
+

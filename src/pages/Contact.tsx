@@ -1,8 +1,20 @@
 import { useState, type FormEvent } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { CheckCircle2, Clock, Globe, Mail, MapPin, Phone, Send } from 'lucide-react';
+import {
+  AlertCircle,
+  CheckCircle2,
+  Clock,
+  Globe,
+  Loader2,
+  Mail,
+  MapPin,
+  Phone,
+  Send,
+} from 'lucide-react';
 import { PRODUCTS, SERVICES } from '../data/siteData';
 import './Contact.css';
+
+const WEB3FORMS_ENDPOINT = 'https://api.web3forms.com/submit';
 
 type MarketRegion = 'India (INR ₹)' | 'International (USD $)';
 
@@ -32,6 +44,9 @@ export default function Contact() {
   const [service, setService] = useState(initialService);
   const [budget, setBudget] = useState(INDIA_BUDGETS[1]);
   const [brief, setBrief] = useState('');
+  const [botcheck, setBotcheck] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
   const [submitted, setSubmitted] = useState(false);
 
   const budgetOptions = region === 'India (INR ₹)' ? INDIA_BUDGETS : GLOBAL_BUDGETS;
@@ -41,9 +56,74 @@ export default function Contact() {
     setBudget(nextRegion === 'India (INR ₹)' ? INDIA_BUDGETS[1] : GLOBAL_BUDGETS[1]);
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleReset = () => {
+    setName('');
+    setEmail('');
+    setCompany('');
+    setBrief('');
+    setBotcheck(false);
+    setSubmitError(null);
+    setSubmitted(false);
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    if (isSubmitting) return;
+
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY?.trim();
+    if (!accessKey) {
+      setSubmitError(
+        'Form submission is not configured yet. Please set VITE_WEB3FORMS_ACCESS_KEY or email hello@anoraya.com.'
+      );
+      return;
+    }
+
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      const response = await fetch(WEB3FORMS_ENDPOINT, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: accessKey,
+          subject: `New Project Inquiry from ${name} — ${service}`,
+          from_name: 'Anoraya Contact Form',
+          name,
+          email,
+          company: company || 'Not provided',
+          region,
+          budget,
+          service,
+          message: brief,
+          botcheck,
+        }),
+      });
+
+      const result = (await response.json()) as {
+        success?: boolean;
+        message?: string;
+      };
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.message || 'Unable to submit your inquiry. Please try again.'
+        );
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      setSubmitError(
+        err instanceof Error
+          ? err.message
+          : 'Network error while submitting your inquiry. Please try again.'
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -91,13 +171,23 @@ export default function Contact() {
                 <button
                   type="button"
                   className="btn btn-outline"
-                  onClick={() => setSubmitted(false)}
+                  onClick={handleReset}
                 >
                   Send Another Inquiry
                 </button>
               </div>
             ) : (
               <form className="contact-form" onSubmit={handleSubmit}>
+                <input
+                  type="checkbox"
+                  name="botcheck"
+                  checked={botcheck}
+                  onChange={(e) => setBotcheck(e.target.checked)}
+                  style={{ display: 'none' }}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                />
                 <div className="region-switch-group">
                   <span className="field-label">Billing &amp; Region Preference</span>
                   <div className="region-tabs" role="group" aria-label="Region preference">
@@ -199,6 +289,7 @@ export default function Contact() {
                   <label htmlFor="contact-brief">Project Brief &amp; Goals *</label>
                   <textarea
                     id="contact-brief"
+                    name="message"
                     rows={5}
                     required
                     value={brief}
@@ -207,9 +298,29 @@ export default function Contact() {
                   />
                 </div>
 
-                <button type="submit" className="btn btn-primary submit-btn">
-                  <span>Submit Project Inquiry</span>
-                  <Send size={16} />
+                {submitError && (
+                  <div className="submission-error" role="alert">
+                    <AlertCircle size={18} aria-hidden="true" />
+                    <span>{submitError}</span>
+                  </div>
+                )}
+
+                <button
+                  type="submit"
+                  className="btn btn-primary submit-btn"
+                  disabled={isSubmitting}
+                >
+                  {isSubmitting ? (
+                    <>
+                      <Loader2 size={16} className="spin-icon" aria-hidden="true" />
+                      <span>Sending Inquiry...</span>
+                    </>
+                  ) : (
+                    <>
+                      <span>Submit Project Inquiry</span>
+                      <Send size={16} aria-hidden="true" />
+                    </>
+                  )}
                 </button>
               </form>
             )}
@@ -234,7 +345,7 @@ export default function Contact() {
                   </div>
                   <div>
                     <small>Phone / WhatsApp (India)</small>
-                    <a href="tel:+919800000000">+91 98000 00000</a>
+                    <a href="tel:+918700914636">+91 87009 14636</a>
                   </div>
                 </li>
                 <li>

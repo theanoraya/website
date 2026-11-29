@@ -58,7 +58,7 @@ export default function Footer() {
             </li>
             <li>
               <Phone size={15} />
-              <a href="tel:+919800000000">+91 98000 00000</a>
+              <a href="tel:+918700914636">+91 87009 14636</a>
             </li>
             <li>
               <MapPin size={15} />
@@ -75,7 +75,8 @@ export default function Footer() {
             </span>
           </div>
 
-          <div className="footer-social-row" aria-label="Social media links">
+          {/* Social Links */}
+          {/* <div className="footer-social-row" aria-label="Social media links">
             <a
               href="https://www.linkedin.com/company/anoraya"
               target="_blank"
@@ -142,7 +143,7 @@ export default function Footer() {
                 <path d="m10 15 5-3-5-3z" />
               </svg>
             </a>
-          </div>
+          </div> */}
         </div>
       </div>
 
@@ -166,7 +167,7 @@ export default function Footer() {
             <span>&bull;</span>
             <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
             <span>&bull;</span>
-            <span>INR (₹) &amp; USD ($) Billing</span>
+            {/* <span>INR (₹) &amp; USD ($) Billing</span> */}
           </div>
         </div>
       </div>

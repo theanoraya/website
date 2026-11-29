@@ -30,6 +30,7 @@ import {
   WHY_CHOOSE_US,
 } from '../data/siteData';
 import ServiceIcon from '../components/ServiceIcon';
+import { ProductVectorArt } from '../components/VectorIllustrations';
 import './Home.css';
 
 const INDUSTRY_ICON_MAP = {
@@ -152,7 +153,7 @@ export default function Home() {
       </section>
 
       {/* 2. PARTNER / TRUST MARQUEE */}
-      <section className="marquee-section" aria-label="Trusted capabilities and partners">
+      {/* <section className="marquee-section" aria-label="Trusted capabilities and partners">
         <div className="marquee-fade-left" />
         <div className="marquee-fade-right" />
         <div className="marquee-track">
@@ -162,7 +163,7 @@ export default function Home() {
             </div>
           ))}
         </div>
-      </section>
+      </section> */}
 
       {/* 3. SOLUTIONS 4x2 GRID */}
       <section className="section">
@@ -247,8 +248,17 @@ export default function Home() {
 
           <div className="featured-work-grid">
             {PRODUCTS.slice(0, 4).map((product, idx) => (
-              <article key={product.id} className="sol-card featured-work-card">
+              <motion.article
+                key={product.id}
+                className="sol-card featured-work-card"
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.45, delay: idx * 0.08 }}
+              >
                 <div className={`work-cover cover-${(idx % 2) + 1}`}>
+                  <div className="work-cover-glow" aria-hidden="true" />
+                  <ProductVectorArt productId={product.id} variant="cover" />
                   <span className="work-cover-pill">{product.category}</span>
                   <div className="work-cover-metric">{product.replaces}</div>
                 </div>
@@ -263,7 +273,7 @@ export default function Home() {
                     <ArrowRight size={16} />
                   </Link>
                 </div>
-              </article>
+              </motion.article>
             ))}
           </div>
         </div>
