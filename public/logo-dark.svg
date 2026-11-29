@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" width="200" height="200" fill="none">
+  <defs>
+    <!-- Main diagonal bar gradient: violet (bottom-left) to bright cyan (top-right) -->
+    <linearGradient id="dark-main-grad" x1="-102" y1="0" x2="102" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#8578FB" />
+      <stop offset="35%" stop-color="#4A9FF3" />
+      <stop offset="70%" stop-color="#1FD1ED" />
+      <stop offset="100%" stop-color="#0BF0E9" />
+    </linearGradient>
+
+    <!-- Top-left bar gradient -->
+    <linearGradient id="dark-tl-grad" x1="-80" y1="-39.5" x2="36" y2="-39.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#377DDF" />
+      <stop offset="55%" stop-color="#2D95DD" />
+      <stop offset="100%" stop-color="#11C7D8" />
+    </linearGradient>
+
+    <!-- Bottom-right bar gradient -->
+    <linearGradient id="dark-br-grad" x1="-36" y1="39.5" x2="80" y2="39.5" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#288CE0" />
+      <stop offset="50%" stop-color="#5D7BE9" />
+      <stop offset="100%" stop-color="#6C64F8" />
+    </linearGradient>
+
+    <!-- Soft fade-out masks for the notched ends -->
+    <linearGradient id="dark-tl-fade" x1="8" y1="0" x2="36" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="55%" stop-color="#ffffff" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </linearGradient>
+    <mask id="dark-tl-mask">
+      <rect x="-120" y="-65" width="165" height="50" fill="url(#dark-tl-fade)" />
+    </mask>
+
+    <linearGradient id="dark-br-fade" x1="-36" y1="0" x2="-8" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0" />
+      <stop offset="45%" stop-color="#ffffff" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="1" />
+    </linearGradient>
+    <mask id="dark-br-mask">
+      <rect x="-45" y="15" width="165" height="50" fill="url(#dark-br-fade)" />
+    </mask>
+  </defs>
+
+  <!-- Centered 45-degree rotated coordinate system -->
+  <g transform="translate(100 100) rotate(-45)">
+    <!-- Center main capsule bar (width 34, total length 204) -->
+    <rect x="-102" y="-17" width="204" height="34" rx="17" fill="url(#dark-main-grad)" />
+
+    <!-- Top-left bar with rounded left cap and notched/dissolving right end -->
+    <path
+      d="M -64 -53.5
+         L 20 -53.5
+         C 25 -53.5, 28 -50.5, 28 -47.5
+         C 28 -44.5, 24 -43.5, 19 -43.5
+         C 14 -43.5, 12 -41.5, 12 -39.5
+         C 12 -37.5, 15 -35.5, 23 -35.5
+         C 30 -35.5, 34 -33, 34 -30
+         C 34 -27, 29 -25.5, 20 -25.5
+         L -64 -25.5
+         A 14 14 0 0 1 -64 -53.5 Z"
+      fill="url(#dark-tl-grad)"
+      mask="url(#dark-tl-mask)"
+    />
+
+    <!-- Bottom-right bar with rounded right cap and notched/dissolving left end -->
+    <path
+      d="M 64 53.5
+         L -20 53.5
+         C -25 53.5, -28 50.5, -28 47.5
+         C -28 44.5, -24 43.5, -19 43.5
+         C -14 43.5, -12 41.5, -12 39.5
+         C -12 37.5, -15 35.5, -23 35.5
+         C -30 35.5, -34 33, -34 30
+         C -34 27, -29 25.5, -20 25.5
+         L 64 25.5
+         A 14 14 0 0 1 64 53.5 Z"
+      fill="url(#dark-br-grad)"
+      mask="url(#dark-br-mask)"
+    />
+
+    <!-- Top-right 3 dots (in rotated coords: near y=-39.5..-55, x=40..66) -->
+    <circle cx="48" cy="-54.5" r="5.8" fill="#13DCD6" />
+    <circle cx="65.5" cy="-35.5" r="8.2" fill="#13EFE1" />
+    <circle cx="41.5" cy="-33.5" r="7.0" fill="#1CE4E2" />
+
+    <!-- Bottom-left 3 dots (180-deg symmetric) -->
+    <circle cx="-48" cy="54.5" r="5.8" fill="#4B98DE" />
+    <circle cx="-65.5" cy="35.5" r="8.2" fill="#307DE5" />
+    <circle cx="-41.5" cy="33.5" r="7.0" fill="#3B8CE5" />
+  </g>
+</svg>
+

@@ -34,17 +34,14 @@ export default function Navbar() {
     >
       <nav className="navbar container" aria-label="Main navigation">
         <Link to="/" className="brand-logo" onClick={closeMobile}>
-          <span className="brand-grid-mark" aria-hidden="true">
-            <span />
-            <span />
-            <span />
-            <span />
-            <span />
-            <span />
-            <span />
-            <span />
-            <span />
-          </span>
+          <img
+            src={theme === 'dark' ? '/logo-dark.svg' : '/logo-light.svg'}
+            alt=""
+            className="brand-logo-mark"
+            width={28}
+            height={28}
+            aria-hidden="true"
+          />
           <span className="brand-wordmark">ANORAYA</span>
         </Link>
 

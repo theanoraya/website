@@ -6,9 +6,11 @@ import {
   Phone,
   ShieldCheck,
 } from 'lucide-react';
+import { useTheme } from '../context/ThemeContext';
 import './Footer.css';
 
 export default function Footer() {
+  const { theme } = useTheme();
   return (
     <footer className="footer">
       <div className="container footer-top-grid">
@@ -148,11 +150,18 @@ export default function Footer() {
       </div>
 
       <div className="footer-watermark" aria-hidden="true">
+        <span className="footer-watermark-logo">
+          <img
+            src={theme === 'dark' ? '/logo-dark.svg' : '/logo-light.svg'}
+            alt=""
+            className="footer-watermark-logo-img"
+          />
+        </span>
         {'ANORAYA'.split('').map((char, index) => (
           <span
             key={`${char}-${index}`}
             className="footer-watermark-letter"
-            style={{ '--letter-index': index } as React.CSSProperties}
+            style={{ '--letter-index': index + 1 } as React.CSSProperties}
           >
             {char}
           </span>

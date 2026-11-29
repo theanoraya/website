@@ -27,6 +27,10 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
     window.localStorage.setItem(STORAGE_KEY, theme);
+    const favicon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+    if (favicon) {
+      favicon.href = theme === 'dark' ? '/logo-dark.svg' : '/logo-light.svg';
+    }
   }, [theme]);
 
   const toggleTheme = () => {

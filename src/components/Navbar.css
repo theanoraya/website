@@ -61,22 +61,16 @@
   letter-spacing: 0.04em;
 }
 
-.brand-grid-mark {
-  display: grid;
-  grid-template-columns: repeat(3, 6px);
-  grid-template-rows: repeat(3, 6px);
-  gap: 2.5px;
+.brand-logo-mark {
+  width: 28px;
+  height: 28px;
+  display: block;
+  flex-shrink: 0;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.brand-grid-mark span {
-  width: 6px;
-  height: 6px;
-  border-radius: 2px;
-  background: var(--brand-blue);
-}
-
-.brand-grid-mark span:nth-child(5) {
-  background: var(--brand-sky);
+.brand-logo:hover .brand-logo-mark {
+  transform: scale(1.06);
 }
 
 .nav-desktop {
